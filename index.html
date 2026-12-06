@@ -3156,7 +3156,7 @@
       position: fixed;
       left: 0.75rem;
       right: 0.75rem;
-      bottom: calc(var(--bottom-nav-height) + var(--safe-bottom) + 1.25rem);
+      bottom: calc(var(--bottom-nav-height) + var(--safe-bottom) + 2.75rem);
       z-index: var(--z-toast);
       display: flex;
       align-items: center;
@@ -3173,14 +3173,190 @@
     .pasang img { width: 2.5rem; height: 2.5rem; flex-shrink: 0; }
     .pasang__teks { flex: 1; font-size: var(--font-size-sm); line-height: 1.45; color: #A9B4BE; }
     .pasang__teks strong { display: block; color: #FFFFFF; font-size: var(--font-size-base); }
-    .pasang__tutup {
-      width: 2rem;
-      height: 2rem;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.08);
-      color: #ECEFF2;
+    .pasang__logo {
+      width: 2.75rem;
+      height: 2.75rem;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 0.5rem rgba(245, 130, 32, 0.35));
+    }
+    .pasang__teks span { display: block; }
+    .pasang__aksi {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-1);
       flex-shrink: 0;
     }
+    .pasang__aksi .btn { width: auto; min-height: 2.25rem; padding: 0 var(--space-4); }
+    .pasang__nanti {
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-semibold);
+      color: #A9B4BE;
+      padding: var(--space-1);
+    }
+
+    /* Lembar pasang aplikasi */
+    .pasang-hero {
+      text-align: center;
+      padding: var(--space-5) var(--space-4);
+      margin-bottom: var(--space-4);
+      border-radius: var(--radius-xl);
+      color: #ECEFF2;
+      background:
+        radial-gradient(110% 120% at 50% 0%, rgba(245, 130, 32, 0.22) 0%, transparent 60%),
+        repeating-linear-gradient(100deg, rgba(255,255,255,0.028) 0 2px, rgba(255,255,255,0) 2px 5px),
+        linear-gradient(160deg, #3A4651 0%, #232C34 55%, #161C21 100%);
+      box-shadow: 0 0 0 0.0625rem rgba(245, 130, 32, 0.55);
+    }
+    .pasang-hero__logo {
+      width: 5.5rem;
+      height: 5.5rem;
+      margin: 0 auto var(--space-3);
+      filter: drop-shadow(0 0 1rem rgba(245, 130, 32, 0.4));
+    }
+    .pasang-hero__nama { font-size: var(--font-size-xl); font-weight: var(--font-weight-extrabold); letter-spacing: -0.02em; }
+    .pasang-hero__sub { font-size: var(--font-size-sm); color: #F3B47F; margin-top: 0.125rem; }
+    .pasang-hero__host { font-size: var(--font-size-xs); color: #8E9AA5; margin-top: var(--space-2); }
+
+    .pasang-manfaat {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      margin-bottom: var(--space-5);
+    }
+    .pasang-manfaat li {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+    }
+    .pasang-manfaat__ikon {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: var(--radius-md);
+      background: var(--brand-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .pasang-langkah__judul {
+      font-size: var(--font-size-base);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--space-3);
+    }
+    .pasang-langkah {
+      list-style: none;
+      counter-reset: langkah;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+    .pasang-langkah li {
+      counter-increment: langkah;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.3125rem;
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+      line-height: var(--leading-relaxed);
+      padding-left: 2.25rem;
+      position: relative;
+    }
+    .pasang-langkah li::before {
+      content: counter(langkah);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1.5rem;
+      height: 1.5rem;
+      border-radius: 50%;
+      background: var(--brand);
+      color: #FFFFFF;
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-bold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pasang-langkah strong { color: var(--text-primary); }
+    .pasang-langkah__ikon {
+      width: 1.125rem;
+      height: 1.125rem;
+      color: var(--info);
+      align-self: center;
+    }
+    .pasang-sudah {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-3) var(--space-4);
+      border-radius: var(--radius-md);
+      background: var(--income-soft);
+      color: var(--income);
+      font-weight: var(--font-weight-semibold);
+      font-size: var(--font-size-sm);
+    }
+
+    /* Dialog konfirmasi */
+    .dialog-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 650;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-5);
+      background: rgba(10, 14, 17, 0.6);
+      backdrop-filter: blur(0.25rem);
+      -webkit-backdrop-filter: blur(0.25rem);
+      animation: dialogMasuk 160ms var(--ease-out);
+    }
+    .dialog-backdrop[hidden] { display: none; }
+    .dialog {
+      width: 100%;
+      max-width: 21rem;
+      background: var(--bg-surface);
+      border-radius: var(--radius-xl);
+      padding: var(--space-6) var(--space-5) var(--space-5);
+      text-align: center;
+      box-shadow: 0 1.5rem 3rem -1rem rgba(0, 0, 0, 0.45);
+      border-top: 0.1875rem solid var(--brand);
+      animation: dialogNaik 220ms var(--ease-spring);
+    }
+    .dialog--bahaya { border-top-color: var(--expense); }
+    .dialog__ikon {
+      width: 3.5rem;
+      height: 3.5rem;
+      margin: 0 auto var(--space-4);
+      border-radius: 50%;
+      background: var(--brand-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+    .dialog--bahaya .dialog__ikon { background: var(--expense-soft); }
+    .dialog__judul {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-bold);
+      color: var(--text-primary);
+      margin-bottom: var(--space-2);
+    }
+    .dialog__pesan {
+      font-size: var(--font-size-sm);
+      color: var(--text-secondary);
+      line-height: var(--leading-relaxed);
+      margin-bottom: var(--space-5);
+      white-space: pre-line;
+    }
+    .dialog__aksi { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+    .dialog--bahaya #dialogYa { background: var(--expense); }
+    @keyframes dialogMasuk { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes dialogNaik { from { opacity: 0; transform: translateY(0.75rem) scale(0.97); } to { opacity: 1; transform: none; } }
   </style>
 </head>
 
@@ -3544,6 +3720,15 @@
             <div class="settings-item__content">
               <div class="settings-item__title">Tentang Aplikasi</div>
               <div class="settings-item__desc">Versi & informasi</div>
+            </div>
+            <span class="settings-item__chevron" aria-hidden="true">›</span>
+          </button>
+
+          <button class="settings-item hidden" type="button" data-action="open-pasang" id="menuPasangApp">
+            <div class="settings-item__icon" aria-hidden="true">📲</div>
+            <div class="settings-item__content">
+              <div class="settings-item__title">Pasang aplikasi</div>
+              <div class="settings-item__desc">Buka MediKas Pro langsung dari layar utama HP</div>
             </div>
             <span class="settings-item__chevron" aria-hidden="true">›</span>
           </button>
@@ -4215,14 +4400,91 @@
     </div>
 
     <!-- ========== AJAKAN PASANG APLIKASI (PWA) ========== -->
-    <div class="pasang" id="ajakPasang" hidden role="dialog" aria-label="Pasang aplikasi">
-      <img src="icons/icon-192.png" alt="" width="40" height="40">
-      <div class="pasang__teks" id="ajakPasangTeks">
-        <strong>Pasang MediKas Pro</strong>
-        Buka lebih cepat langsung dari layar utama.
+    <div class="pasang" id="ajakPasang" hidden role="dialog" aria-labelledby="ajakPasangJudul">
+      <img class="pasang__logo" data-logo-app alt="" width="44" height="44">
+      <div class="pasang__teks">
+        <strong id="ajakPasangJudul">Pasang MediKas Pro</strong>
+        <span id="ajakPasangTeks">Buka langsung dari layar utama, layar penuh tanpa bilah browser.</span>
       </div>
-      <button class="btn btn--sm" id="btnPasang" type="button" style="width: auto;">Pasang</button>
-      <button class="pasang__tutup" id="btnTutupPasang" type="button" aria-label="Tutup">✕</button>
+      <div class="pasang__aksi">
+        <button class="btn btn--sm" id="btnPasang" type="button">Pasang</button>
+        <button class="pasang__nanti" id="btnTutupPasang" type="button">Nanti</button>
+      </div>
+    </div>
+
+    <!-- ========== BOTTOM SHEET: PASANG APLIKASI ========== -->
+    <div class="sheet-backdrop" id="backdropPasangApp" aria-hidden="true"></div>
+    <aside class="bottom-sheet" id="sheetPasangApp" role="dialog" aria-modal="true" aria-label="Pasang aplikasi">
+      <div class="bottom-sheet__handle" aria-hidden="true"></div>
+      <header class="bottom-sheet__header">
+        <h2 class="bottom-sheet__title">
+          <span aria-hidden="true">📲</span>
+          <span>Pasang aplikasi</span>
+        </h2>
+        <button class="bottom-sheet__close" data-close-sheet="pasangApp" aria-label="Tutup" type="button">✕</button>
+      </header>
+      <div class="bottom-sheet__body">
+        <div class="pasang-hero">
+          <img class="pasang-hero__logo" data-logo-app alt="Logo Klinik Rescue Medika" width="96" height="96">
+          <div class="pasang-hero__nama">MediKas Pro</div>
+          <div class="pasang-hero__sub">Kas Klinik Rescue Medika</div>
+          <div class="pasang-hero__host" id="pasangHost"></div>
+        </div>
+
+        <ul class="pasang-manfaat">
+          <li><span class="pasang-manfaat__ikon" aria-hidden="true">🏠</span><span>Buka langsung dari layar utama, seperti aplikasi lain</span></li>
+          <li><span class="pasang-manfaat__ikon" aria-hidden="true">🖥️</span><span>Layar penuh, tanpa bilah alamat browser</span></li>
+          <li><span class="pasang-manfaat__ikon" aria-hidden="true">📴</span><span>Saldo dan riwayat terakhir tetap terlihat saat offline</span></li>
+        </ul>
+
+        <!-- Android / Chrome: tombol pasang langsung -->
+        <div id="pasangLangsung" class="hidden">
+          <button class="btn" id="btnPasangSekarang" type="button">Pasang sekarang</button>
+        </div>
+
+        <!-- iPhone / iPad (Safari) -->
+        <div id="pasangIos" class="hidden">
+          <h3 class="pasang-langkah__judul">Cara memasang di iPhone</h3>
+          <ol class="pasang-langkah">
+            <li>Buka halaman ini di <strong>Safari</strong>.</li>
+            <li>Ketuk ikon <strong>Bagikan</strong>
+              <svg class="pasang-langkah__ikon" viewBox="0 0 24 24" aria-label="ikon Bagikan"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 11v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              di bilah bawah.</li>
+            <li>Gulir, lalu pilih <strong>Tambahkan ke Layar Utama</strong>
+              <svg class="pasang-langkah__ikon" viewBox="0 0 24 24" aria-label="ikon tambah"><rect x="3.5" y="3.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>.</li>
+            <li>Ketuk <strong>Tambah</strong> di kanan atas.</li>
+          </ol>
+        </div>
+
+        <!-- Browser lain / tombol pasang belum tersedia -->
+        <div id="pasangManual" class="hidden">
+          <h3 class="pasang-langkah__judul">Cara memasang</h3>
+          <ol class="pasang-langkah">
+            <li>Buka menu browser (ikon <strong>⋮</strong> di Chrome atau <strong>☰</strong> di Samsung Internet).</li>
+            <li>Pilih <strong>Instal aplikasi</strong> atau <strong>Tambahkan ke layar utama</strong>.</li>
+            <li>Konfirmasi dengan <strong>Pasang</strong>.</li>
+          </ol>
+        </div>
+
+        <!-- Sudah terpasang -->
+        <div id="pasangSudah" class="pasang-sudah hidden">
+          <span aria-hidden="true">✅</span>
+          <span>MediKas Pro sudah terpasang di perangkat ini.</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ========== DIALOG KONFIRMASI ========== -->
+    <div class="dialog-backdrop" id="dialogBackdrop" hidden>
+      <div class="dialog" role="alertdialog" aria-modal="true" aria-labelledby="dialogJudul" aria-describedby="dialogPesan">
+        <div class="dialog__ikon" id="dialogIkon" aria-hidden="true"></div>
+        <h2 class="dialog__judul" id="dialogJudul"></h2>
+        <p class="dialog__pesan" id="dialogPesan"></p>
+        <div class="dialog__aksi">
+          <button class="btn btn--secondary" id="dialogBatal" type="button">Batal</button>
+          <button class="btn" id="dialogYa" type="button">Ya</button>
+        </div>
+      </div>
     </div>
 
     <!-- ========== TOAST ========== -->
@@ -4951,6 +5213,58 @@
           this._toastTimer = setTimeout(() => {
             toastEl.classList.remove('is-visible');
           }, duration);
+        },
+
+        /**
+         * @description Dialog konfirmasi bergaya aplikasi (pengganti confirm() bawaan browser).
+         * @param {{ikon?: string, judul: string, pesan?: string, labelYa?: string, labelBatal?: string, bahaya?: boolean}} opsi
+         * @returns {Promise<boolean>} true jika pengguna memilih "Ya".
+         */
+        konfirmasi(opsi) {
+          const o = opsi || {};
+          const backdrop = DOM.get('dialogBackdrop');
+          if (!backdrop) return Promise.resolve(window.confirm((o.judul || '') + '\n\n' + (o.pesan || '')));
+
+          const dialog = backdrop.querySelector('.dialog');
+          const btnYa = DOM.get('dialogYa');
+          const btnBatal = DOM.get('dialogBatal');
+          DOM.get('dialogIkon').textContent = o.ikon || (o.bahaya ? '⚠️' : '❔');
+          DOM.get('dialogJudul').textContent = o.judul || 'Lanjutkan?';
+          DOM.get('dialogPesan').textContent = o.pesan || '';
+          btnYa.textContent = o.labelYa || 'Ya';
+          btnBatal.textContent = o.labelBatal || 'Batal';
+          dialog.classList.toggle('dialog--bahaya', !!o.bahaya);
+
+          const fokusSebelumnya = document.activeElement;
+          backdrop.hidden = false;
+          setTimeout(() => btnBatal.focus(), 50);
+
+          return new Promise((resolve) => {
+            const selesai = (hasil) => {
+              backdrop.hidden = true;
+              btnYa.removeEventListener('click', onYa);
+              btnBatal.removeEventListener('click', onBatal);
+              backdrop.removeEventListener('click', onLuar);
+              document.removeEventListener('keydown', onKey, true);
+              if (fokusSebelumnya && fokusSebelumnya.focus) fokusSebelumnya.focus();
+              resolve(hasil);
+            };
+            const onYa = () => selesai(true);
+            const onBatal = () => selesai(false);
+            const onLuar = (e) => { if (e.target === backdrop) selesai(false); };
+            const onKey = (e) => {
+              if (e.key === 'Escape') { e.stopPropagation(); selesai(false); }
+              if (e.key === 'Tab') {
+                // Fokus tetap di dalam dialog
+                e.preventDefault();
+                (document.activeElement === btnBatal ? btnYa : btnBatal).focus();
+              }
+            };
+            btnYa.addEventListener('click', onYa);
+            btnBatal.addEventListener('click', onBatal);
+            backdrop.addEventListener('click', onLuar);
+            document.addEventListener('keydown', onKey, true);
+          });
         },
 
         setLoading(loadingId, show) {
@@ -6242,12 +6556,19 @@ _formatKeteranganDisplay(ket) {
         /**
          * @description [ADMIN] Menghapus transaksi riwayat ke-idx setelah konfirmasi.
          */
-        hapusTransaksi(idx) {
+        async hapusTransaksi(idx) {
           if (!Role.guard()) return;
           const r = State.riwayatData[idx];
           if (!r) return;
           const label = API._labelSumber(State.riwayatSumber);
-          if (!confirm(`Hapus transaksi ${label} tanggal ${r.tanggal} sebesar ${Formatter.currency(r.jumlah)}?\n\nTindakan ini tidak bisa dibatalkan.`)) return;
+          const ya = await UI.konfirmasi({
+            ikon: '🗑️',
+            judul: 'Hapus transaksi ini?',
+            pesan: `${label} • ${r.tanggal}\n${Formatter.currency(r.jumlah)}\n\nTransaksi yang dihapus tidak bisa dikembalikan.`,
+            labelYa: 'Hapus',
+            bahaya: true
+          });
+          if (!ya) return;
 
           if (Server.available()) {
             Server.gs()
@@ -6576,8 +6897,15 @@ _formatKeteranganDisplay(ket) {
         /**
          * @description Handler untuk logout (dengan konfirmasi).
          */
-        logout() {
-          if (!confirm('Yakin ingin keluar dari aplikasi?')) return;
+        async logout() {
+          const ya = await UI.konfirmasi({
+            ikon: '🚪',
+            judul: 'Keluar dari MediKas Pro?',
+            pesan: `Anda masuk sebagai ${Auth.getUsername() || 'pengguna'}. Setelah keluar, Anda perlu login lagi untuk membuka data kas.`,
+            labelYa: 'Keluar',
+            bahaya: true
+          });
+          if (!ya) return;
           this._doLogout('👋 Berhasil logout', 'success');
         },
 
@@ -6778,9 +7106,16 @@ _formatKeteranganDisplay(ket) {
           }
         },
 
-        hapusAkun(username) {
+        async hapusAkun(username) {
           if (!Role.guard()) return;
-          if (!confirm('Hapus akun "' + username + '"?')) return;
+          const ya = await UI.konfirmasi({
+            ikon: '🛡️',
+            judul: 'Hapus akun ' + username + '?',
+            pesan: 'Akun ini tidak bisa login lagi. Riwayat aktivitasnya di log tetap tersimpan.',
+            labelYa: 'Hapus akun',
+            bahaya: true
+          });
+          if (!ya) return;
 
           if (Server.available()) {
             Server.gs()
@@ -6947,15 +7282,24 @@ _formatKeteranganDisplay(ket) {
         },
 
         /** @description [ADMIN] Aktifkan / nonaktifkan peserta. */
-        toggleStatusPeserta(idx) {
+        async toggleStatusPeserta(idx) {
           if (!Role.guard()) return;
           const p = State.ringkasanPeserta[idx];
           if (!p) return;
           const aktifkan = p.aktif === false;
-          const pesan = aktifkan
-            ? `Aktifkan kembali ${p.nama}? Nama akan muncul lagi di form pemasukan.`
-            : `Nonaktifkan ${p.nama}? Nama tidak akan muncul di form pemasukan baru. Riwayat & laporannya tetap tersimpan.`;
-          if (!confirm(pesan)) return;
+          const ya = await UI.konfirmasi(aktifkan ? {
+            ikon: '▶️',
+            judul: 'Aktifkan ' + p.nama + '?',
+            pesan: 'Nama akan muncul lagi di form pemasukan.',
+            labelYa: 'Aktifkan'
+          } : {
+            ikon: '⏸️',
+            judul: 'Nonaktifkan ' + p.nama + '?',
+            pesan: 'Nama tidak muncul lagi di form pemasukan baru. Riwayat dan laporannya tetap tersimpan.',
+            labelYa: 'Nonaktifkan',
+            bahaya: true
+          });
+          if (!ya) return;
 
           const ok = (msg) => {
             UI.toast('✅ ' + msg, 'success');
@@ -7549,28 +7893,93 @@ _formatKeteranganDisplay(ket) {
           window.addEventListener('offline', () => this._statusKoneksi(false));
           if (!navigator.onLine) this._statusKoneksi(false);
 
+          // Logo aplikasi untuk ajakan & lembar pasang (memakai logo yang sudah tertanam di header)
+          const logoSrc = (DOM.query('.header-logo__icon') || {}).src || 'icons/icon-192.png';
+          DOM.queryAll('[data-logo-app]').forEach((img) => { img.src = logoSrc; });
+
           window.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault();
             this._prompt = e;
+            this._perbaruiMenu();
           });
           window.addEventListener('appinstalled', () => {
-            DOM.hide(DOM.get('ajakPasang'));
             this._prompt = null;
+            const box = DOM.get('ajakPasang');
+            if (box) box.hidden = true;
+            this._perbaruiMenu();
+            this._isiLembar();
+            UI.toast('✅ MediKas Pro terpasang di layar utama', 'success', 3500);
           });
 
           const btnPasang = DOM.get('btnPasang');
-          if (btnPasang) {
-            btnPasang.addEventListener('click', async () => {
-              if (!this._prompt) return;
-              this._prompt.prompt();
-              const hasil = await this._prompt.userChoice;
-              this._prompt = null;
-              if (hasil.outcome === 'accepted') DOM.hide(DOM.get('ajakPasang'));
-              else this.tutupAjakan();
-            });
-          }
+          if (btnPasang) btnPasang.addEventListener('click', () => this.pasang());
+          const btnPasangSekarang = DOM.get('btnPasangSekarang');
+          if (btnPasangSekarang) btnPasangSekarang.addEventListener('click', () => this.pasang());
           const btnTutup = DOM.get('btnTutupPasang');
           if (btnTutup) btnTutup.addEventListener('click', () => this.tutupAjakan());
+
+          this._perbaruiMenu();
+        },
+
+        /** @private Apakah aplikasi sedang berjalan sebagai aplikasi terpasang. */
+        _terpasang() {
+          return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        },
+
+        /** @private Apakah perangkat iPhone/iPad. */
+        _iOS() {
+          return /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+            (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        },
+
+        /** @private Menu "Pasang aplikasi" di Lainnya hanya untuk versi PWA yang belum terpasang. */
+        _perbaruiMenu() {
+          const menu = DOM.get('menuPasangApp');
+          if (!menu) return;
+          if (Server.mode() === 'api' && !this._terpasang()) DOM.show(menu);
+          else DOM.hide(menu);
+        },
+
+        /** @private Mengisi lembar pasang sesuai perangkat. */
+        _isiLembar() {
+          const host = DOM.get('pasangHost');
+          if (host) host.textContent = location.host + location.pathname.replace(/index\.html$/, '');
+          const tampil = (id, ya) => (ya ? DOM.show(DOM.get(id)) : DOM.hide(DOM.get(id)));
+          const sudah = this._terpasang();
+          tampil('pasangSudah', sudah);
+          tampil('pasangLangsung', !sudah && !!this._prompt);
+          tampil('pasangIos', !sudah && !this._prompt && this._iOS());
+          tampil('pasangManual', !sudah && !this._prompt && !this._iOS());
+        },
+
+        /** @description Membuka lembar "Pasang aplikasi" berisi manfaat & langkah pemasangan. */
+        bukaLembar() {
+          const box = DOM.get('ajakPasang');
+          if (box) box.hidden = true;
+          this._isiLembar();
+          UI.openSheet('pasangApp');
+        },
+
+        /**
+         * @description Memasang aplikasi. Di Android/Chrome langsung memunculkan dialog
+         * pasang dari browser; di perangkat lain membuka lembar panduan.
+         */
+        async pasang() {
+          if (!this._prompt) {
+            this.bukaLembar();
+            return;
+          }
+          const prompt = this._prompt;
+          this._prompt = null;
+          const box = DOM.get('ajakPasang');
+          if (box) box.hidden = true;
+          prompt.prompt();
+          try {
+            const hasil = await prompt.userChoice;
+            if (hasil.outcome !== 'accepted') this.tutupAjakan();
+            else UI.closeSheet('pasangApp');
+          } catch (e) {}
+          this._isiLembar();
         },
 
         _statusKoneksi(online) {
@@ -7586,31 +7995,25 @@ _formatKeteranganDisplay(ket) {
 
         /** @description Menampilkan ajakan pasang (dipanggil beberapa detik setelah login). */
         tawarkanPasang() {
-          if (Server.mode() !== 'api') return;
-          const terpasang = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-          if (terpasang) return;
+          if (Server.mode() !== 'api' || this._terpasang()) return;
           try {
             const ditutup = Number(localStorage.getItem(this.KUNCI_AJAKAN)) || 0;
             if (Date.now() - ditutup < this.JEDA_AJAKAN_MS) return;
           } catch (e) {}
 
-          const iOS = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
-            (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+          // Ajakan hanya muncul jika pemasangan memang bisa dilakukan
+          if (!this._prompt && !this._iOS()) return;
+
           const box = DOM.get('ajakPasang');
           if (!box) return;
-
-          if (this._prompt) {
-            box.hidden = false;
-          } else if (iOS) {
-            DOM.get('ajakPasangTeks').innerHTML =
-              '<strong>Pasang MediKas Pro</strong>Ketuk ikon Bagikan, lalu pilih "Tambahkan ke Layar Utama".';
-            DOM.hide(DOM.get('btnPasang'));
-            box.hidden = false;
-          }
+          DOM.get('btnPasang').textContent = this._prompt ? 'Pasang' : 'Caranya';
+          DOM.get('ajakPasangTeks').textContent = this._prompt
+            ? 'Buka langsung dari layar utama, layar penuh tanpa bilah browser.'
+            : 'Tambahkan ke Layar Utama lewat menu Bagikan di Safari.';
+          box.hidden = false;
         },
 
         tutupAjakan() {
-          DOM.hide(DOM.get('ajakPasang'));
           const box = DOM.get('ajakPasang');
           if (box) box.hidden = true;
           try { localStorage.setItem(this.KUNCI_AJAKAN, String(Date.now())); } catch (e) {}
@@ -7947,6 +8350,9 @@ _formatKeteranganDisplay(ket) {
                   break;
                 case 'open-log':
                   Events.openLog();
+                  break;
+                case 'open-pasang':
+                  PWA.bukaLembar();
                   break;
                 case 'open-notifikasi':
                   Events.renderNotifikasiList();

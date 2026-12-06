@@ -9,7 +9,7 @@
  *
  * Setiap kali file di repo diubah, naikkan VERSI agar semua perangkat memperbarui cache.
  */
-const VERSI = 'medikas-v1';
+const VERSI = 'medikas-v2';
 const CACHE_APP = VERSI + '-app';
 const CACHE_CDN = VERSI + '-cdn';
 
